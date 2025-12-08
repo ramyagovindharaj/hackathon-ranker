@@ -1,0 +1,51 @@
+[
+    {
+        "idea": "AI chatbot that provides health advice and tracks fitness goals.",
+        "abstract": "This project develops a virtual health assistant using AI and chatbot technology. Users can input symptoms, diet habits, and activity levels, and the assistant provides personalized advice, reminders, and fitness plans. It uses predictive analytics to monitor health trends and alerts users about potential risks, encouraging proactive health management.",
+        "prototype": "",
+        "score": 97,
+        "rank": "Top 1"
+    },
+    {
+        "idea": "detect plant leaf diseases using convolutional neural networks",
+        "abstract": "This project develops a machine learning model to detect plant leaf diseases using convolutional neural networks. Users upload leaf images, and the model classifies diseases with high accuracy. The system helps farmers in early diagnosis, reduces crop loss, and supports sustainable agriculture.",
+        "prototype": "",
+        "score": 86,
+        "rank": "Top 2"
+    },
+    {
+        "idea": "This system automates attendance marking using deep learning\u2013based face recognition.",
+        "abstract": "This system automates attendance marking using deep learning\u2013based face recognition. It detects faces in real time, compares them with a pre-stored database, and updates attendance logs. The project enhances accuracy, reduces proxy issues, and supports seamless classroom management.",
+        "prototype": "",
+        "score": 86,
+        "rank": "Top 3"
+    },
+    {
+        "idea": "Automatically evaluates resumes and predicts candidate suitability for a job.",
+        "abstract": "This project uses natural language processing (NLP) and machine learning to analyze resumes submitted by job applicants. The system extracts key skills, experiences, and educational qualifications from the resumes, compares them with the job description, and provides a suitability score. Recruiters can prioritize candidates based on this score, reducing manual effort and speeding up hiring.",
+        "prototype": "",
+        "score": 80,
+        "rank": "Top 4"
+    },
+    {
+        "idea": "\u201cAutomated Attendance System Using Deep Learning-Based Face Recognition\u201d",
+        "abstract": "This system automates attendance marking using deep learning\u2013based face recognition. It detects faces in real time, compares them with a pre-stored database, and updates attendance logs. The project enhances accuracy, reduces proxy issues, and supports seamless classroom management.",
+        "prototype": "",
+        "score": 78,
+        "rank": "Top 5"
+    },
+    {
+        "idea": "Automatically detects traffic violations from CCTV footage using computer vision.",
+        "abstract": "This project uses deep learning and computer vision to monitor traffic in real time through CCTV or street cameras. The system identifies violations such as signal jumping, wrong-lane driving, overspeeding, and helmet-less riding. Detected violations are captured as images, tagged with timestamps, and sent to the authorities. This reduces manual monitoring, increases road safety, and helps enforce traffic laws more efficiently.",
+        "prototype": "",
+        "score": 75,
+        "rank": "Top 6"
+    },
+    {
+        "idea": "This system automates attendance marking using deep learning\u2013based face recognition.",
+        "abstract": "This system automates attendance marking using deep learning\u2013based face recognition. It detects faces in real time, compares them with a pre-stored database, and updates attendance logs. The project enhances accuracy, reduces proxy issues, and supports seamless classroom management.",
+        "prototype": "",
+        "score": 66,
+        "rank": "Top 7"
+    }
+]

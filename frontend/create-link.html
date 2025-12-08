@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Create Upload Link</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .container-box {
+            width: 420px;
+            margin: 50px auto;
+            background: #ffffffdd;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-label {
+            margin-top: 10px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .dropdown {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #1a237e;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 12px;
+            background: #1a237e;
+            border-radius: 10px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .btn-copy, .btn-green {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            color: white;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .btn-copy {
+            background: #00bfa5;
+        }
+
+        .btn-green {
+            background: #25D366; /* WhatsApp green */
+        }
+
+        .btn-outline {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #1a237e;
+            color: #1a237e;
+            background: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .link-box input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body class="main-bg2">
+
+    <div class="container-box">
+
+        <h2 class="page-title">Generate Upload Link</h2>
+        <p class="page-sub">Select department to generate student upload link</p>
+
+        <!-- DEPT DROPDOWN -->
+        <label class="input-label">Select Department</label>
+        <select id="deptSelect" class="dropdown">
+            <option value="">-- Choose Department --</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+            <option value="MBA">MBA</option>
+        </select>
+
+        <!-- Generate Link -->
+        <button class="btn-main" onclick="generateLink()">🔗 Generate Upload Link</button>
+
+        <!-- Link Output -->
+        <div id="linkBox" class="link-box" style="display:none;">
+            <input type="text" id="linkField" readonly>
+            <button class="btn-copy" onclick="copyLink()">📋 Copy Link</button>
+            <button class="btn-green" onclick="shareWhatsApp()">📢 Share on WhatsApp</button>
+        </div>
+
+        <!-- Go to Poster Page -->
+        <button class="btn-outline" onclick="goPoster()">📢 Create Poster</button>
+
+        <!-- Go to Dashboard -->
+        <button class="btn-outline" onclick="goDashboard()">📄 View Submissions</button>
+
+    </div>
+
+
+<script>
+// Generate upload link + save token
+async function generateLink() {
+    const dept = document.getElementById("deptSelect").value;
+
+    if (!dept) {
+        alert("Select a department!");
+        return;
+    }
+
+    const res = await fetch("/dept/autocreate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ name: dept })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        alert(data.error);
+        return;
+    }
+
+    localStorage.setItem("dept_token", data.token);
+
+    const link = `${location.origin}/dept-landing.html?dept=${data.token}`;
+    document.getElementById("linkField").value = link;
+    document.getElementById("linkBox").style.display = "block";
+}
+
+// Copy link
+function copyLink() {
+    const field = document.getElementById("linkField");
+    field.select();
+    navigator.clipboard.writeText(field.value);
+    alert("Copied!");
+}
+
+// WhatsApp share
+function shareWhatsApp() {
+    const dept = document.getElementById("deptSelect").value;
+
+    const token = localStorage.getItem("dept_token");
+    const link = `${location.origin}/dept-landing.html?dept=${token}`;
+
+    const msg = 
+`🚀 *${dept} Hackathon* is now OPEN!
+
+📌 Submit your Idea, Abstract & Prototype
+
+📤 Upload here:
+${link}
+
+⏳ Last Date: Check poster
+
+Good Luck! 🔥✨`;
+
+    const finalURL = "https://wa.me/?text=" + encodeURIComponent(msg);
+    window.open(finalURL, "_blank");
+}
+
+// Go to poster page
+function goPoster() {
+    location.href = "hackathon-poster.html";
+}
+
+// Go to dashboard
+function goDashboard() {
+    location.href = "judge-dashboard.html";
+}
+</script>
+
+</body>
+</html>

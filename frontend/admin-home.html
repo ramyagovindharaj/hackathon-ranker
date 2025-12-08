@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Super Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="main-bg2">
+
+    <div class="home-box">
+
+        <h2 class="home-title">Super Admin</h2>
+        <p class="home-sub">Create departments & generate upload links</p>
+
+        <!-- Department creation -->
+        <label class="login-label">Department Name</label>
+        <input type="text" id="deptName" placeholder="Example: CSE">
+
+        <button class="btn-main" onclick="createDept()">Create</button>
+
+        <p id="statusMsg"></p>
+
+        <hr class="divider">
+
+        <h3>Departments & Links</h3>
+        <div id="deptList"></div>
+
+        <button class="btn-danger" onclick="logout()">Logout</button>
+
+    </div>
+
+
+<script>
+// LOGIN CHECK
+if (localStorage.getItem("role") !== "super_admin") {
+    alert("Access denied!");
+    location.href = "login.html";
+}
+
+// LOAD DEPARTMENTS
+async function loadDepartments() {
+    const token = localStorage.getItem("auth_token");
+
+    const res = await fetch("/departments", {   // ❗ NO TRAILING SLASH
+        headers: { "Authorization": "Bearer " + token }
+    });
+
+    if (!res.ok) {
+        document.getElementById("deptList").innerHTML =
+            "<p class='err'>Cannot load departments</p>";
+        return;
+    }
+
+    const data = await res.json();
+
+    let html = "";
+    data.departments.forEach(d => {
+        const link = `${location.origin}/dept-landing.html?dept=${d.token}`;
+        html += `
+            <div class="dept-row">
+                <b>${d.name}</b><br>
+                <input class="copy-field" value="${link}" readonly>
+            </div>
+            <br>
+        `;
+    });
+
+    document.getElementById("deptList").innerHTML = html;
+}
+
+// CREATE DEPARTMENT
+async function createDept() {
+    const deptName = document.getElementById("deptName").value.trim();
+    if (!deptName) return;
+
+    const token = localStorage.getItem("auth_token");
+
+    const res = await fetch("/admin/create_department", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ name: deptName })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        document.getElementById("statusMsg").innerHTML =
+            "<span class='err'>" + data.error + "</span>";
+        return;
+    }
+
+    document.getElementById("statusMsg").innerHTML =
+        "<span class='msg'>Department created!</span>";
+
+    loadDepartments(); // reload list
+}
+
+// LOGOUT
+function logout() {
+    localStorage.clear();
+    location.href = "login.html";
+}
+
+// On page load
+loadDepartments();
+</script>
+
+</body>
+</html>

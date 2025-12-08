@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Idea - Hackathon</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(145deg, #1e3a8a, #3b82f6, #60a5fa);
+            background-size: 200% 200%;
+            animation: bgMove 6s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* MAIN BOX */
+        .upload-box {
+            width: 520px;
+            background: #ffffff;
+            padding: 25px 32px;
+            border-radius: 18px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.23);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 26px;
+            color: #1e3a8a;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+            color: #1e293b;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        textarea {
+            height: 110px;
+            resize: none;
+        }
+
+        input[type="file"] {
+            padding: 6px;
+            border: 1px dashed #94a3b8;
+            background: #f8fafc;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: #1e40af;
+            border: none;
+            color: white;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+        .msg, .err {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .msg { background: #e0fbe9; color: #166534; }
+        .err { background: #fee2e2; color: #b91c1c; }
+    </style>
+</head>
+
+<body>
+
+<div class="upload-box">
+    <h2 class="title">Submit Idea</h2>
+    <p class="sub">Student Upload Portal</p>
+
+    <p class="sub"><b>Department token:</b> <span id="deptTok"></span></p>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Your full name" required>
+
+        <label>Your Email</label>
+        <input type="email" name="email" placeholder="yourname@gmail.com" required>
+
+        <label>Your Department</label>
+        <select name="student_dept" required>
+            <option value="">Select Department</option>
+            <option>CSE</option>
+            <option>IT</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+            <option>MBA</option>
+        </select>
+
+        <label>Idea (short)</label>
+        <textarea name="idea" placeholder="Short idea summary" required></textarea>
+
+        <label>Abstract (detailed)</label>
+        <textarea name="abstract" placeholder="Explain idea, method, outcome" required></textarea>
+
+        <label>Prototype Screenshot (IMAGE only)</label>
+        <input type="file" name="prototype" accept="image/*" required>
+
+        <button class="btn-submit" type="submit">Submit</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // Show department token
+    const urlParams = new URLSearchParams(window.location.search);
+    const deptToken = urlParams.get("dept") || "";
+    document.getElementById("deptTok").innerText = deptToken;
+
+    // Submit form
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        let formData = new FormData(uploadForm);
+        formData.append("dept_token", deptToken);
+
+        const resultBox = document.getElementById("result");
+        resultBox.innerHTML = "<div class='msg'>Submitting...</div>";
+
+        try {
+            const res = await fetch("/rank", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                resultBox.innerHTML = "<div class='err'>" + data.error + "</div>";
+                return;
+            }
+
+            resultBox.innerHTML = `
+                <div class='msg'>
+                    ✔ Submitted Successfully! <br>
+                    <b>Score:</b> ${data.score} <br>
+                    <b>Project ID:</b> ${data.project.id}
+                </div>
+            `;
+        } catch (err) {
+            resultBox.innerHTML = "<div class='err'>Error: " + err.message + "</div>";
+        }
+    });
+</script>
+
+</body>
+</html>

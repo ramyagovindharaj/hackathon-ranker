@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Department Admin Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="main-bg2">
+
+    <div class="home-box">
+
+        <h2 class="home-title">Department Admin Panel</h2>
+        <p class="home-sub">Generate student upload link & manage your department</p>
+
+        <!-- Instructions -->
+        <div class="instructions-box2">
+            <h3>Instructions</h3>
+            <ul>
+                <li>Enter or confirm your department name.</li>
+                <li>Click “Generate Upload Link” to get link for students.</li>
+                <li>Students will submit Idea, Abstract & Prototype.</li>
+                <li>Go to dashboard to see submissions & ranks.</li>
+            </ul>
+        </div>
+
+        <!-- DEPARTMENT INPUT -->
+        <label class="login-label">Your Department</label>
+        <input type="text" id="deptName" placeholder="Example: CSE" required>
+
+        <!-- Create link button -->
+        <button class="btn-main" onclick="generateLink()">Generate Upload Link</button>
+
+        <!-- Show link -->
+        <div id="linkBox" class="link-box" style="display:none;">
+            <p><b>Upload Link:</b></p>
+            <input type="text" id="linkField" readonly>
+            <button class="btn-copy" onclick="copyLink()">Copy</button>
+        </div>
+
+        <!-- Dashboard -->
+        <button class="btn-green" onclick="goDashboard()">View Submissions</button>
+
+        <!-- Extra -->
+        <button class="btn-outline2" onclick="location.reload()">Refresh</button>
+        <button class="btn-danger" onclick="logout()">Logout</button>
+
+    </div>
+
+<script>
+// CHECK LOGIN
+if (localStorage.getItem("role") !== "dept_admin") {
+    alert("Access denied!");
+    location.href = "login.html";
+}
+
+// Load department name from login
+document.getElementById("deptName").value = localStorage.getItem("dept") || "";
+
+// Generate link using backend auto-create
+async function generateLink() {
+    let deptName = document.getElementById("deptName").value.trim();
+    if (deptName === "") {
+        alert("Enter department name!");
+        return;
+    }
+
+    try {
+        const res = await fetch("/dept/autocreate", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ name: deptName })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            alert(data.error || "Failed to generate link");
+            return;
+        }
+
+        const link = `${location.origin}/dept-landing.html?dept=${data.token}`;
+        document.getElementById("linkField").value = link;
+        document.getElementById("linkBox").style.display = "block";
+
+        alert("Upload link generated!");
+    }
+    catch (err) {
+        alert("Error: " + err.message);
+    }
+}
+
+function copyLink() {
+    let field = document.getElementById("linkField");
+    field.select();
+    document.execCommand("copy");
+    alert("Link copied!");
+}
+
+function goDashboard() {
+    location.href = "judge-dashboard.html";
+}
+
+function logout() {
+    localStorage.clear();
+    location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

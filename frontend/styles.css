@@ -1,0 +1,460 @@
+/* ============================
+   UNIQUE MAIN PAGE THEME v2
+   ============================ */
+
+/* Full gradient bg (light, premium) */
+.main-bg2 {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Arial;
+    background: linear-gradient(145deg, #1e3a8a, #3b82f6, #60a5fa);
+    background-size: 200% 200%;
+    animation: bgMove 6s ease-in-out infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Central white glass card */
+.main-box2 {
+    width: 480px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(6px);
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Heading */
+.title2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    color: #1e3a8a;
+}
+
+.subtitle2 {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 18px;
+}
+
+/* Instructions */
+.instructions-box2 {
+    background: #eff6ff;
+    border-left: 5px solid #3b82f6;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.instructions-box2 h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #1e3a8a;
+}
+
+.instructions-box2 ul {
+    padding-left: 20px;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+/* Buttons */
+.btn-group2 {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Primary button */
+.btn-main {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    background: #1e40af;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.btn-main:hover {
+    background: #1d4ed8;
+}
+
+/* Secondary outline button */
+.btn-outline2 {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid #1e3a8a;
+    background: none;
+    color: #1e3a8a;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.btn-outline2:hover {
+    background: #1e3a8a;
+    color: white;
+}
+
+/* ============================
+   SHARED STYLES FOR OTHER PAGES
+   ============================ */
+.container {
+    width: 450px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin: 40px auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d4d4d4;
+    margin-bottom: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1e3a8a;
+    border: none;
+    color: white;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.msg {
+    margin-top: 10px;
+    padding: 10px;
+    background: #dcfce7;
+    color: #166534;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.err {
+    margin-top: 10px;
+    padding: 10px;
+    background: #fee2e2;
+    color: #b91c1c;
+    text-align: center;
+    border-radius: 8px;
+}
+/* ============================
+   UNIQUE LOGIN PAGE DESIGN
+   ============================ */
+
+.login-box {
+    width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.login-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.login-sub {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+.login-label {
+    text-align: left;
+    width: 100%;
+    display: block;
+    font-size: 14px;
+    color: #1e293b;
+    margin-top: 10px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+#loginMsg {
+    margin-top: 12px;
+}
+/* ============================
+   DEPT ADMIN HOME PAGE DESIGN
+   ============================ */
+
+.home-box {
+    width: 420px;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.home-title {
+    margin: 0;
+    font-size: 26px;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+.home-sub {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+.dept-label {
+    font-size: 16px;
+    background: #eef2ff;
+    padding: 10px;
+    border-radius: 8px;
+    color: #1e3a8a;
+    margin-bottom: 22px;
+    font-weight: 600;
+}
+
+.btn-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Logout button red */
+.btn-danger {
+    padding: 12px;
+    background: #dc2626;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+.link-box {
+    background: #eef2ff;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.link-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+}
+/* Beautiful Button Colors */
+
+.btn-main {
+    padding: 12px;
+    width: 100%;
+    background: #0066ff;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-main:hover {
+    background: #004bcc;
+}
+
+.btn-green {
+    padding: 12px;
+    width: 100%;
+    background: #16a34a;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-green:hover {
+    background: #15803d;
+}
+
+.btn-copy {
+    padding: 10px;
+    background: #facc15;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-copy:hover {
+    background: #eab308;
+}
+
+.btn-danger {
+    padding: 12px;
+    width: 100%;
+    background: #dc2626;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-danger:hover {
+    background: #b91c1c;
+}
+.dashboard-box {
+    width: 700px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.project-list {
+    margin-top: 20px;
+}
+
+.project-card {
+    background: #eef2ff;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border-left: 6px solid #4f46e5;
+}
+
+.project-card h3 {
+    margin: 0 0 10px 0;
+}
+
+.btn-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+/* ==============================
+   TABLE DESIGN FOR DASHBOARD
+   ============================== */
+
+.project-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.project-table th {
+    background: #1e3a8a;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.project-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.project-table tr:hover {
+    background: #eef2ff;
+    transition: 0.3s;
+}
+
+.project-table button {
+    padding: 8px 12px;
+    background: #16a34a;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.project-table button:hover {
+    background: #15803d;
+}
+.review-section {
+    margin-top: 20px;
+    background: #eef2ff;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 6px solid #4f46e5;
+}
+
+.review-section h3 {
+    margin-top: 0;
+    color: #1e3a8a;
+}
+
+.review-section label {
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+.review-section select,
+.review-section textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 15px 0;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+}
+
+.review-section button {
+    width: 100%;
+    padding: 12px;
+    background: #16a34a;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.review-section button:hover {
+    background: #15803d;
+}

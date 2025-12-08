@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Super Admin — Departments</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">Super Admin</div>
+      <div class="small">Create departments & links</div>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center;">
+      <div style="flex:1">
+        <label>Department name</label>
+        <input id="deptName" type="text" placeholder="Computer Science (CSE)" />
+      </div>
+      <button class="btn" id="createDept">Create</button>
+      <button class="btn secondary" id="logout">Logout</button>
+    </div>
+
+    <div id="adminMsg" style="margin-top:12px"></div>
+
+    <h4 style="margin-top:18px">Departments & Links</h4>
+    <div id="deptList"></div>
+  </div>
+
+<script>
+  // require login and role check
+  const token = localStorage.getItem('auth_token');
+  const role = localStorage.getItem('role');
+  if (!token || role !== 'super_admin') {
+    alert('Please login as super admin'); location.href = 'login.html';
+  }
+
+  document.getElementById('logout').addEventListener('click', () => {
+    localStorage.clear(); location.href = 'login.html';
+  });
+
+  async function loadDepts() {
+    try {
+      const res = await fetch('/departments', { headers: { 'Authorization': 'Bearer ' + token }});
+      const j = await res.json();
+      if (!res.ok) {
+        document.getElementById('adminMsg').innerHTML = '<div class="err">' + (j.error || 'Error') + '</div>';
+        return;
+      }
+      const d = j.departments || [];
+      const el = document.getElementById('deptList'); el.innerHTML = '';
+      d.forEach(dep => {
+        const div = document.createElement('div');
+        div.className = 'project-card';
+        div.innerHTML = `<strong>${dep.name}</strong> <div class="project-meta">shortcode: ${dep.shortcode} &nbsp; token: ${dep.token}</div>
+          <div style="margin-top:8px"><a class="btn inline" href="dept-landing.html?dept=${dep.token}">Open landing</a></div>`;
+        el.appendChild(div);
+      });
+    } catch (err) {
+      document.getElementById('adminMsg').innerHTML = '<div class="err">' + err.message + '</div>';
+    }
+  }
+
+  document.getElementById('createDept').addEventListener('click', async () => {
+    const name = document.getElementById('deptName').value.trim();
+    if (!name) { document.getElementById('adminMsg').innerHTML = '<div class="err">Enter department name</div>'; return; }
+    document.getElementById('adminMsg').innerHTML = '<div class="msg">Creating...</div>';
+    try {
+      const res = await fetch('/admin/create_department', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ name })
+      });
+      const j = await res.json();
+      if (!res.ok) {
+        document.getElementById('adminMsg').innerHTML = '<div class="err">' + (j.error || 'Error') + '</div>';
+        return;
+      }
+      document.getElementById('adminMsg').innerHTML = '<div class="msg">Created. Link: dept-landing.html?dept=' + j.department.token + '</div>';
+      document.getElementById('deptName').value = '';
+      loadDepts();
+    } catch (err) {
+      document.getElementById('adminMsg').innerHTML = '<div class="err">' + err.message + '</div>';
+    }
+  });
+
+  // initial load
+  loadDepts();
+</script>
+</body>
+</html>

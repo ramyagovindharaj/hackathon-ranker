@@ -1,0 +1,87 @@
+[
+  {
+    "id": "b199a3d47a794eb9bef81249ff88671a",
+    "name": "it",
+    "token": "7737cc9deb73d3e8"
+  },
+  {
+    "id": "dac3a43c0283454c9c29b8adec4a1af9",
+    "name": "CSE",
+    "token": "58e5163bb0e9fe08"
+  },
+  {
+    "id": "df1bad5936eb47258fee74c9d563dee7",
+    "name": "ECE",
+    "token": "0b8c7d1a84a6f0b8"
+  },
+  {
+    "id": "ebcb21415099472b97413524a1dc3ddd",
+    "name": "EEE",
+    "token": "c1526578106eb9b3"
+  },
+  {
+    "id": "99ed9d3f2ee94b069be8f27579a13a36",
+    "name": "MECH",
+    "token": "6741598bd3299ce7"
+  },
+  {
+    "id": "7320012e59a643bd99c9d3803ac2a6a3",
+    "name": "MBA",
+    "token": "7938d65e578f0c1b"
+  },
+  {
+    "id": "4f7194db0d9045bfb19762b794d5232f",
+    "name": "CIVIL",
+    "token": "31ed75b541b7157c"
+  },
+  {
+    "id": "3d2231bee8704f4899bbe1cb35863f41",
+    "name": "it",
+    "token": "54733c859aab9555"
+  },
+  {
+    "id": "9c74fb3ddb41415983ed3d1ea1096a8b",
+    "name": "cse",
+    "token": "22487e4a9666ead5"
+  },
+  {
+    "id": "547fc4c2863e45318eea1e5a80613d0d",
+    "name": "eee",
+    "token": "64c956338f510ae7"
+  },
+  {
+    "id": "dfadf4153e724115a5cca0daf79a3633",
+    "name": "cse",
+    "token": "0b732e636453006a"
+  },
+  {
+    "id": "39bbcee0f0a94088908812e8eecf5296",
+    "name": "cse",
+    "token": "735872ddcca56ca4"
+  },
+  {
+    "id": "1ee589bd3b4f4ad8a9ada9e48b77c915",
+    "name": "it",
+    "token": "35ab377b58475ba7"
+  },
+  {
+    "id": "a385760d09654cfface7a5f1aa6d1820",
+    "name": "ece",
+    "token": "e979ef63fb359c40"
+  },
+  {
+    "id": "595b508290f04d9184c4ace486725204",
+    "name": "it",
+    "token": "f7e763a4de000ef6"
+  },
+  {
+    "id": "fe27e5b566a04d40b9b48b3d1031b8bd",
+    "name": "it",
+    "token": "528da93f4b1be361"
+  },
+  {
+    "id": "6db46dad28a5400a91f1d2afed93df27",
+    "name": "cse",
+    "token": "e386e333d914f0a2"
+  }
+]

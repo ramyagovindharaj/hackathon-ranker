@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Department Admin Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="header"><div class="logo">Department Admin</div></div>
+
+  <div class="container login-panel card">
+    <h3>Login to your Department Dashboard</h3>
+
+    <div style="margin-top:12px">
+      <label class="small">Username</label>
+      <input id="username" class="input" placeholder="Dept admin username">
+
+      <label class="small" style="margin-top:10px">Password</label>
+      <input id="password" class="input" placeholder="password" type="password">
+
+      <div style="margin-top:12px">
+        <button class="btn" id="loginBtn">Login</button>
+      </div>
+    </div>
+
+    <p id="msg" class="small"></p>
+  </div>
+
+<script>
+const API_BASE = "http://127.0.0.1:5000";
+
+document.getElementById('loginBtn').onclick = async () => {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if (!username || !password) {
+    document.getElementById('msg').innerText = "Enter username & password";
+    return;
+  }
+
+  try {
+    const res = await fetch(API_BASE + "/login", {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username, password})
+    });
+
+    const data = await res.json();
+
+    if (res.status !== 200) {
+      document.getElementById('msg').innerText = data.error || "Login failed";
+      return;
+    }
+
+    // Check role
+    if (data.role !== "dept_admin") {
+      alert("Only department admin can access this page!");
+      return;
+    }
+
+    // Save session
+    localStorage.token = data.token;
+    localStorage.role = data.role;
+    localStorage.username = data.username;
+    localStorage.dept = data.dept;
+
+    // Redirect to dept admin dashboard
+    window.location.href = "dept-dashboard.html";
+
+  } catch(err) {
+    document.getElementById('msg').innerText = "Network error";
+  }
+}
+</script>
+</body>
+</html>

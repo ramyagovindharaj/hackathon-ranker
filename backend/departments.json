@@ -1,0 +1,38 @@
+[
+  {
+    "id": "35043674daad418d87d5a08ad933664a",
+    "name": "aids",
+    "shortcode": "aids",
+    "token": "2d670a215e436603"
+  },
+  {
+    "id": "abf65b2c5a094b8ca11f6b2c8ba0237e",
+    "name": "ece",
+    "shortcode": "ece",
+    "token": "5835723e3eaa972d"
+  },
+  {
+    "id": "c4f658955dad44ae9da9f75fb7638648",
+    "name": "it",
+    "shortcode": "it",
+    "token": "95aec48fb6d2b266"
+  },
+  {
+    "id": "32a831de7a8f47788f064b36083f210a",
+    "name": "aids",
+    "shortcode": "aids",
+    "token": "91c656374f0866bc"
+  },
+  {
+    "id": "177d7eecbd054543bbe21d40d14734c2",
+    "name": "eee",
+    "shortcode": "eee",
+    "token": "1244229834ab352a"
+  },
+  {
+    "id": "66fbf83dc2074b7c95fed14ceda7f06e",
+    "name": "ft",
+    "shortcode": "ft",
+    "token": "f478949242b788fb"
+  }
+]

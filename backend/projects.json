@@ -1,0 +1,77 @@
+[
+  {
+    "id": "acf1639e2a2d4652865ff24c5f7b5596",
+    "idea": "AI-Powered Fake News Detection System",
+    "abstract": "This project develops an AI-based system to detect fake news in real time. It uses natural language processing (NLP) and machine learning models like Logistic Regression, Random Forest, and XGBoost to analyze news content for credibility. The system evaluates linguistic patterns, source reliability, and user engagement to classify news as true or false. Users can verify articles by simply pasting the link or text into the platform, which provides instant feedback. This tool aims to reduce misinformation, promote digital literacy, and ensure safer information consumption online.",
+    "prototype": "b0538d80_fakenews.png",
+    "score": 91,
+    "department": "1244229834ab352a",
+    "department_name": "eee",
+    "submitted_at": "2025-12-02T14:38:11.301888",
+    "status": "pending",
+    "rank": 1
+  },
+  {
+    "id": "c60c241283bc417a8fe44e75ef89fbf9",
+    "idea": "Automatically detects traffic violations from CCTV footage using computer vision.\r\n",
+    "abstract": "This project uses deep learning and computer vision to monitor traffic in real time through CCTV or street cameras. The system identifies violations such as signal jumping, wrong-lane driving, overspeeding, and helmet-less riding. Detected violations are captured as images, tagged with timestamps, and sent to the authorities. This reduces manual monitoring, increases road safety, and helps enforce traffic laws more efficiently.",
+    "prototype": "e458b8ff_cctv-img.png",
+    "score": 82,
+    "department": "95aec48fb6d2b266",
+    "department_name": "it",
+    "submitted_at": "2025-12-01T14:50:46.742439",
+    "status": "pending",
+    "rank": 2
+  },
+  {
+    "id": "2a5632ef949045c5a11a868c333232af",
+    "idea": "AI-Driven Idea Quality Assessment for College Hackathons",
+    "abstract": "This project introduces an end-to-end digital platform that automates the entire hackathon submission and evaluation process across multiple departments in a college. Students upload their project idea, abstract, and prototype screenshot, while the system uses an AI scoring engine to evaluate creativity, feasibility, technical depth, and innovation level. A centralized admin creates department-specific submission links and monitors all activities, while department admins manage entries for their teams. The AI model automatically ranks the submissions, generating unbiased, data-driven results. This ensures fair judgment, reduces manual evaluation time, and enhances transparency in hackathon scoring.",
+    "idea_file": "",
+    "abstract_file": "",
+    "prototype": "df58cbb1_Gemini_Generated_Image_qty8ggqty8ggqty8.png",
+    "score": 81,
+    "department": "f478949242b788fb",
+    "department_name": "ft",
+    "submitted_at": "2025-12-04T13:32:45.672238",
+    "status": "Pending",
+    "review_note": "",
+    "rank": 3
+  },
+  {
+    "id": "d6a6c289982a415490d10b2a07005938",
+    "idea": "automates attendance marking using deep learning\u2013based face recognition.",
+    "abstract": "This system automates attendance marking using deep learning\u2013based face recognition. It detects faces in real time, compares them with a pre-stored database, and updates attendance logs. The project enhances accuracy, reduces proxy issues, and supports seamless classroom management.",
+    "prototype": "cbe08416_face.png",
+    "score": 79,
+    "department": "2d670a215e436603",
+    "department_name": "aids",
+    "submitted_at": "2025-12-01T13:39:35.943626",
+    "status": "pending",
+    "rank": 4
+  },
+  {
+    "id": "773bcade174240ae834d74635bce89b2",
+    "idea": "This project develops a machine learning model to detect plant leaf diseases using convolutional neural networks.",
+    "abstract": "This project develops a machine learning model to detect plant leaf diseases using convolutional neural networks. Users upload leaf images, and the model classifies diseases with high accuracy. The system helps farmers in early diagnosis, reduces crop loss, and supports sustainable agriculture.",
+    "prototype": "cf6748fe_Plante_Detection_Interface.png",
+    "score": 78,
+    "department": "5835723e3eaa972d",
+    "department_name": "ece",
+    "submitted_at": "2025-12-01T13:51:37.838292",
+    "status": "pending",
+    "rank": 5
+  },
+  {
+    "id": "a2a7d17d81bb4d54ae698f528667dd72",
+    "idea": "rywhaivn",
+    "abstract": "rwjgniwnv",
+    "prototype": "9fff55c4_health.png",
+    "score": 51,
+    "department": "91c656374f0866bc",
+    "department_name": "aids",
+    "submitted_at": "2025-12-01T15:54:08.342967",
+    "status": "pending",
+    "rank": 6
+  }
+]
