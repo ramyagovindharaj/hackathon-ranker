@@ -10,37 +10,52 @@ from pathlib import Path
 from functools import wraps
 import tempfile
 import smtplib
+import ssl
+from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
-# -------------------------------
-# EMAIL CONFIG (Option A: your Gmail)
-# -------------------------------
+# ============================================================
+# EMAIL CONFIG  (100% Working Gmail + App Password)
+# ============================================================
 SENDER_EMAIL = "ramya1801g@gmail.com"
-# Replace this with your 16-character Gmail app password if different
-APP_PASSWORD = "txbjqgdoyaabytqy"
+APP_PASSWORD = "dbps ttnz vupj biru"   # your 16-char Gmail App Password
 
-def send_email(to_email, subject, message):
+def send_email(to_email, subject, message, html=False):
+    """
+    Sends an email using Gmail SMTP.
+    Returns True if sent successfully, otherwise False.
+    """
     try:
-        msg = MIMEText(message)
+        msg = MIMEMultipart("alternative")
         msg["Subject"] = subject
         msg["From"] = SENDER_EMAIL
         msg["To"] = to_email
 
-        server = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15)
-        server.login(SENDER_EMAIL, APP_PASSWORD)
-        server.sendmail(SENDER_EMAIL, [to_email], msg.as_string())
-        server.quit()
-        print(f"Email sent to {to_email}")
+        if html:
+            part = MIMEText(message, "html")
+        else:
+            part = MIMEText(message, "plain")
+
+        msg.attach(part)
+
+        context = ssl.create_default_context()
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context, timeout=20) as server:
+            server.login(SENDER_EMAIL, APP_PASSWORD)
+            server.send_message(msg)
+
+        print(f"[EMAIL SENT] → {to_email}")
         return True
+
     except Exception as e:
-        print("Email error:", e)
+        print("[EMAIL ERROR]", repr(e))
         return False
 
-# -------------------------------
-# PATHS & INITIAL FILES
-# -------------------------------
+
+# ============================================================
+# FILE PATHS & BASE STRUCTURE
+# ============================================================
 BASE_DIR = Path(__file__).parent
-ROOT = BASE_DIR.parent  # project root (frontend/ and backend/ are siblings)
+ROOT = BASE_DIR.parent
 
 DATA_DIR = BASE_DIR / "data"
 UPLOAD_DIR = BASE_DIR / "uploads"
@@ -62,7 +77,9 @@ ALLOWED_UPLOAD_FOLDERS = {
     "prototype_files": PROTO_DIR,
 }
 
-# Atomic JSON helpers
+# ============================================================
+# JSON HELPERS
+# ============================================================
 def ensure_file(path, default):
     if not path.exists():
         save_json(path, default)
@@ -80,47 +97,41 @@ def save_json(path, data):
         os.replace(tmp_path, str(path))
     finally:
         if os.path.exists(tmp_path):
-            try:
-                os.remove(tmp_path)
-            except:
-                pass
+            try: os.remove(tmp_path)
+            except: pass
 
-# Ensure initial files exist
+# ============================================================
+# INIT FILES (default users etc.)
+# ============================================================
 ensure_file(PROJECTS_FILE, [])
 ensure_file(JUDGES_FILE, [
     {"username": "superadmin", "password": "admin123", "role": "super_admin"},
-    {"username": "ramyagovindharaj", "password": "Ramya@2006", "role": "dept_admin", "dept": "All"}  # dept "All" gives access to all departments
+    {"username": "ramyagovindharaj", "password": "Ramya@2006", "role": "dept_admin", "dept": "All"}
 ])
-ensure_file(DEPTS_FILE, [
-    # You can pre-add departments here or use /admin/create_department or /dept/autocreate from UI
-])
+ensure_file(DEPTS_FILE, [])
 ensure_file(TOKENS_FILE, {})
 
-# -------------------------------
-# Utility helpers
-# -------------------------------
-def now_iso():
-    return datetime.datetime.utcnow().isoformat()
+# ============================================================
+# UTILITIES
+# ============================================================
+def now_iso(): return datetime.datetime.utcnow().isoformat()
+def short_id(): return uuid.uuid4().hex
+def gen_token(): return hashlib.sha256((str(uuid.uuid4()) + now_iso()).encode()).hexdigest()
 
-def short_id():
-    return uuid.uuid4().hex
-
-def gen_token():
-    return hashlib.sha256((str(uuid.uuid4()) + now_iso()).encode()).hexdigest()
-
-# -------------------------------
-# Scoring (simple heuristic)
-# -------------------------------
+# ============================================================
+# SCORING ENGINE
+# ============================================================
 import re
 def tokenize(text):
     return set(re.findall(r"[a-zA-Z0-9]+", (text or "").lower()))
 
 def jaccard(a, b):
-    return len(a & b) / (len(a | b) + 1e-9) if a and b else 0.0
+    return len(a & b) / (len(a | b) + 1e-9) if a and b else 0
 
 KEYWORD_BONUSES = {
-    "ai": 8, "machine": 6, "learning": 6, "deep": 6, "blockchain": 7, "iot": 6,
-    "health": 6, "education": 5, "cv": 5, "nlp": 6, "automation": 5
+    "ai": 8, "machine": 6, "learning": 6, "deep": 6,
+    "blockchain": 7, "iot": 6, "health": 6, "education": 5,
+    "cv": 5, "nlp": 6, "automation": 5
 }
 
 def calculate_score(idea, abstract):
@@ -128,21 +139,21 @@ def calculate_score(idea, abstract):
     abs_tokens = tokenize(abstract)
 
     projects = load_json(PROJECTS_FILE)
-    max_sim = max((jaccard(idea_tokens, tokenize(p.get("idea",""))) for p in projects), default=0)
+    max_sim = max((jaccard(idea_tokens, tokenize(p.get("idea", ""))) for p in projects), default=0)
     novelty = 1 - max_sim
 
-    len_score = (min(1, len(idea_tokens) / 12) * 0.4 +
-                 min(1, len(abs_tokens) / 80) * 0.6)
+    len_score = (min(1, len(idea_tokens)/12)*0.4 +
+                 min(1, len(abs_tokens)/80)*0.6)
 
-    kw_score = min(20, sum(b for k, b in KEYWORD_BONUSES.items()
+    kw_score = min(20, sum(b for k,b in KEYWORD_BONUSES.items()
                     if k in idea_tokens or k in abs_tokens)) / 20
 
     final = 100 * (0.5 * novelty + 0.35 * len_score + 0.15 * kw_score)
     return int(max(1, min(100, round(final))))
 
-# -------------------------------
-# Departments
-# -------------------------------
+# ============================================================
+# DEPARTMENTS
+# ============================================================
 def create_department(name):
     depts = load_json(DEPTS_FILE)
     token = hashlib.sha256((name + str(uuid.uuid4())).encode()).hexdigest()[:16]
@@ -157,14 +168,16 @@ def get_dept_by_token(token):
             return d
     return None
 
-# -------------------------------
-# Sessions & Auth
-# -------------------------------
+# ============================================================
+# AUTH SYSTEM
+# ============================================================
 def create_session(username, hours=8):
     tokens = load_json(TOKENS_FILE)
     t = gen_token()
-    tokens[t] = {"username": username,
-                 "expires": (datetime.datetime.utcnow() + datetime.timedelta(hours=hours)).isoformat()}
+    tokens[t] = {
+        "username": username,
+        "expires": (datetime.datetime.utcnow() + datetime.timedelta(hours=hours)).isoformat()
+    }
     save_json(TOKENS_FILE, tokens)
     return t
 
@@ -172,11 +185,13 @@ def validate_session(token):
     tokens = load_json(TOKENS_FILE)
     if token not in tokens:
         return None
+
     rec = tokens[token]
     if datetime.datetime.fromisoformat(rec["expires"]) < datetime.datetime.utcnow():
         tokens.pop(token)
         save_json(TOKENS_FILE, tokens)
         return None
+
     return rec["username"]
 
 def require_role(roles):
@@ -186,6 +201,7 @@ def require_role(roles):
             auth = request.headers.get("Authorization", "")
             if not auth.startswith("Bearer "):
                 return jsonify({"error": "Unauthorized"}), 401
+
             token = auth.split()[1]
             user = validate_session(token)
             if not user:
@@ -193,6 +209,7 @@ def require_role(roles):
 
             users = load_json(JUDGES_FILE)
             u = next((x for x in users if x["username"] == user), None)
+
             if not u or u["role"] not in roles:
                 return jsonify({"error": "Access denied"}), 403
 
@@ -201,42 +218,58 @@ def require_role(roles):
         return wrapper
     return decorator
 
-# -------------------------------
-# App init
-# -------------------------------
+
+# ============================================================
+# FLASK INIT
+# ============================================================
 app = Flask(__name__, static_folder=str(ROOT / "frontend"), static_url_path="")
 CORS(app)
 
-# -------------------------------
-# Routes
-# -------------------------------
+# ============================================================
+# ROUTES
+# ============================================================
+
 @app.route("/")
 def home():
     return "Hackathon backend running"
 
-# Login
+
+# ---------------------- LOGIN ----------------------
 @app.route("/login", methods=["POST"])
 def login():
     data = request.json or {}
     username = data.get("username")
     password = data.get("password")
+
     for u in load_json(JUDGES_FILE):
-        if u.get("username") == username and u.get("password") == password:
+        if u["username"] == username and u["password"] == password:
             token = create_session(username)
-            return jsonify({"token": token, "role": u.get("role"), "dept": u.get("dept","")})
+            return jsonify({
+                "token": token,
+                "role": u.get("role"),
+                "dept": u.get("dept", "")
+            })
+
     return jsonify({"error": "invalid"}), 401
 
-# Super admin create department (used by admin-home UI)
+
+# ---------------------- CREATE DEPARTMENT ----------------------
 @app.route("/admin/create_department", methods=["POST"])
 @require_role(["super_admin"])
 def api_create_dept():
     name = (request.json or {}).get("name")
     if not name:
         return jsonify({"error": "name required"}), 400
-    dep = create_department(name)
-    return jsonify({"message": "Department created", "department": dep, "link": f"dept-landing.html?dept={dep['token']}"})
 
-# Dept token fetch or auto-create (used by create-link.html)
+    dep = create_department(name)
+    return jsonify({
+        "message": "Department created",
+        "department": dep,
+        "link": f"dept-landing.html?dept={dep['token']}"
+    })
+
+
+# ---------------------- AUTO-CREATE DEPT TOKEN ----------------------
 @app.route("/dept/autocreate", methods=["POST"])
 def dept_autocreate():
     data = request.json or {}
@@ -248,10 +281,16 @@ def dept_autocreate():
     for d in depts:
         if d["name"].lower() == dept_name.lower():
             return jsonify({"exists": True, "token": d["token"]})
-    new_dep = create_department(dept_name)
-    return jsonify({"exists": False, "token": new_dep["token"], "message": "Department created"})
 
-# Student submission route
+    new_dep = create_department(dept_name)
+    return jsonify({
+        "exists": False,
+        "token": new_dep["token"],
+        "message": "Department created"
+    })
+
+
+# ---------------------- STUDENT SUBMISSION ----------------------
 @app.route("/rank", methods=["POST"])
 def rank_projects():
     student_name = request.form.get("student_name", "").strip()
@@ -264,7 +303,6 @@ def rank_projects():
     if not dept:
         return jsonify({"error": "invalid department token"}), 400
 
-    # Save files
     def save_file(key, folder):
         if key in request.files:
             f = request.files[key]
@@ -281,6 +319,7 @@ def rank_projects():
     score = calculate_score(idea, abstract)
 
     projects = load_json(PROJECTS_FILE)
+
     proj = {
         "id": short_id(),
         "student_name": student_name or "N/A",
@@ -300,6 +339,7 @@ def rank_projects():
 
     projects.append(proj)
     projects_sorted = sorted(projects, key=lambda x: x["score"], reverse=True)
+
     for i, p in enumerate(projects_sorted):
         p["rank"] = i + 1
 
@@ -307,18 +347,22 @@ def rank_projects():
 
     return jsonify({"message": "submitted", "score": score, "project": proj})
 
-# Judge / Dept admin projects listing
+
+# ---------------------- PROJECT LISTING ----------------------
 @app.route("/judge/projects")
 @require_role(["super_admin", "dept_admin"])
 def judge_projects():
     u = request.user
     projects = load_json(PROJECTS_FILE)
-    if u["role"] == "dept_admin" and u.get("dept") and u.get("dept") != "All":
+
+    if u["role"] == "dept_admin" and u.get("dept") != "All":
         projects = [p for p in projects if p["department_name"].lower() == u["dept"].lower()]
-    projects = sorted(projects, key=lambda x: x.get("score",0), reverse=True)
+
+    projects = sorted(projects, key=lambda x: x.get("score", 0), reverse=True)
     return jsonify({"projects": projects})
 
-# Get single project (for project-details page) - returns JSON
+
+# ---------------------- GET PROJECT ----------------------
 @app.route("/project/<pid>", methods=["GET"])
 def get_project(pid):
     projects = load_json(PROJECTS_FILE)
@@ -327,7 +371,8 @@ def get_project(pid):
             return jsonify({"project": p})
     return jsonify({"error": "not found"}), 404
 
-# Update status (approve/reject) and optionally send email
+
+# ---------------------- APPROVE / REJECT + EMAIL ----------------------
 @app.route("/project/<pid>/status", methods=["POST"])
 @require_role(["super_admin", "dept_admin"])
 def update_status(pid):
@@ -339,70 +384,75 @@ def update_status(pid):
         return jsonify({"error": "invalid status"}), 400
 
     projects = load_json(PROJECTS_FILE)
+
     for p in projects:
         if p["id"] == pid:
-            # Dept admin can only modify their department unless dept == "All"
+
+            # Dept admin cannot modify other departments (unless dept=All)
             user = request.user
-            if user["role"] == "dept_admin" and user.get("dept") and user.get("dept") != "All":
-                if p.get("department_name","").lower() != user.get("dept","").lower():
+            if user["role"] == "dept_admin" and user.get("dept") != "All":
+                if p["department_name"].lower() != user["dept"].lower():
                     return jsonify({"error": "cannot modify other dept"}), 403
 
             p["status"] = status
             p["review_note"] = note
             save_json(PROJECTS_FILE, projects)
 
-            # Send email if student provided email
             to_email = p.get("email")
+            email_sent = False
+
             if to_email and to_email != "N/A":
+
                 if status == "Selected":
-                    subject = "🎉 Your Hackathon Submission: SELECTED"
-                    body = f"""Hello {p.get('student_name','Participant')},
+                    subject = "🎉 Your Hackathon Submission is SELECTED!"
+                    body = f"""
+                    <html>
+                        <body>
+                            <p>Hello <b>{p.get('student_name')}</b>,</p>
+                            <p>Congratulations! Your project has been <b>SELECTED</b> 🎉</p>
+                            <p><b>Comments:</b><br>{note}</p>
+                            <br><p>Regards,<br>Hackathon Team</p>
+                        </body>
+                    </html>
+                    """
+                    email_sent = send_email(to_email, subject, body, html=True)
 
-Congratulations — your submission has been *SELECTED*.
+                elif status == "Not Selected":
+                    subject = "Your Hackathon Submission Result"
+                    body = f"""
+                    Hello {p.get('student_name')},
 
-Comments:
-{note}
+                    Your submission status: {status}
+                    
+                    Comments:
+                    {note}
 
-Regards,
-Hackathon Team
-"""
-                else:
-                    subject = "Hackathon Submission Result"
-                    body = f"""Hello {p.get('student_name','Participant')},
+                    Regards,
+                    Hackathon Team
+                    """
+                    email_sent = send_email(to_email, subject, body)
 
-Your submission status: {status}
-
-Comments:
-{note}
-
-Regards,
-Hackathon Team
-"""
-                # Fire-and-forget: attempt to send email but always return success to caller
-                sent = send_email(to_email, subject, body)
-                return jsonify({"message": "updated", "email_sent": bool(sent)})
-
-            return jsonify({"message": "updated", "email_sent": False})
+            return jsonify({"message": "updated", "email_sent": email_sent})
 
     return jsonify({"error": "not found"}), 404
 
-# Serve uploaded files
+
+# ---------------------- FILE SERVING ----------------------
 @app.route("/uploads/<folder>/<file>")
 def serve_upload(folder, file):
     if folder not in ALLOWED_UPLOAD_FOLDERS:
         return jsonify({"error": "invalid folder"}), 400
     return send_from_directory(ALLOWED_UPLOAD_FOLDERS[folder], file)
 
-# Serve project-details.html (so frontend can open it directly)
+
+# ---------------------- PROJECT DETAILS PAGE ----------------------
 @app.route("/project-details.html")
 def serve_project_details_page():
     return app.send_static_file("project-details.html")
 
-# Serve other frontend static files automatically (Flask static handler will do it)
 
-# -------------------------------
-# Run
-# -------------------------------
+# ============================================================
+# RUN SERVER
+# ============================================================
 if __name__ == "__main__":
-    # Run on port 5000 (same as before)
     app.run(debug=True, port=5000)

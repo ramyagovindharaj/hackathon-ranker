@@ -63,9 +63,12 @@
 </div>
 
 <script>
+
+// Get project ID from URL
 const params = new URLSearchParams(location.search);
 const projectId = params.get("id");
 
+// Load details
 async function loadDetails() {
     const token = localStorage.getItem("auth_token");
 
@@ -77,7 +80,7 @@ async function loadDetails() {
     const project = data.projects.find(p => p.id === projectId);
 
     if (!project) {
-        document.getElementById("contentArea").innerHTML = "<p>Not found.</p>";
+        document.getElementById("contentArea").innerHTML = "<p>Project Not Found.</p>";
         return;
     }
 
@@ -87,8 +90,8 @@ async function loadDetails() {
             <!-- LEFT -->
             <div class="left-box">
                 <h3>Student Info</h3>
-                <p><b>Name:</b> ${project.student_name}</p>
-                <p><b>Email:</b> ${project.email}</p>
+                <p><b>Name:</b> ${project.student_name || "N/A"}</p>
+                <p><b>Email:</b> ${project.email || "N/A"}</p>
                 <p><b>Department:</b> ${project.department_name}</p>
 
                 <h3>Idea</h3>
@@ -100,7 +103,7 @@ async function loadDetails() {
                 <h3>Uploaded Files</h3>
 
                 ${project.prototype ? 
-                    `<a class="file-link" href="/uploads/prototype_files/${project.prototype}" target="_blank">🖼 View Prototype Image</a>`
+                    `<a class="file-link" href="/uploads/prototype_files/${project.prototype}" target="_blank">🖼 View Prototype</a>`
                     : "No prototype uploaded"}
             </div>
 
@@ -126,8 +129,12 @@ async function loadDetails() {
     `;
 }
 
+// Send Review + Email
 async function shareReview() {
     const token = localStorage.getItem("auth_token");
+
+    const status = document.getElementById("statusSelect").value;
+    const note = document.getElementById("reviewNote").value;
 
     const res = await fetch(`/project/${projectId}/status`, {
         method: "POST",
@@ -135,20 +142,22 @@ async function shareReview() {
             "Authorization": "Bearer " + token,
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-            status: document.getElementById("statusSelect").value,
-            note: document.getElementById("reviewNote").value
-        })
+        body: JSON.stringify({ status, note })
     });
 
     const data = await res.json();
 
     if (res.ok) {
-        document.getElementById("statusMsg").innerHTML =
-            `<div class="msg">Review Saved + Email Sent ✔</div>`;
+        document.getElementById("statusMsg").innerHTML = `
+            <div class="msg">
+                ✔ Review Saved<br>
+                📧 Email Sent: <b>${data.email_sent}</b>
+            </div>
+        `;
     } else {
-        document.getElementById("statusMsg").innerHTML =
-            `<div class="err">Error: ${data.error}</div>`;
+        document.getElementById("statusMsg").innerHTML = `
+            <div class="err">Error: ${data.error}</div>
+        `;
     }
 }
 

@@ -12,9 +12,26 @@
     "department": "0b8c7d1a84a6f0b8",
     "department_name": "ECE",
     "submitted_at": "2025-12-08T16:29:17.489085",
-    "status": "Selected",
-    "review_note": "good ideas",
+    "status": "Not Selected",
+    "review_note": "badddddddddd",
     "rank": 1
+  },
+  {
+    "id": "e7d4cc31783840b68a197282696ee8fd",
+    "student_name": "N/A",
+    "email": "anusharameshkumar2005@gmail.com",
+    "idea": "AI-Based Career Path Recommender (Psychology + ML)..Students often select careers without understanding their strengths, interests, or personality traits.",
+    "abstract": "Students often select careers without understanding their strengths, interests, or personality traits. This project uses psychometric analysis and machine learning to recommend suitable career paths. The system evaluates emotional traits, logical reasoning, creativity, and domain interest through micro-tests. A custom AI engine matches student profiles with career clusters and provides step-by-step learning roadmaps. This reduces career confusion and improves student confidence.",
+    "idea_file": "",
+    "abstract_file": "",
+    "prototype": "f7b78febacc64332bd144fa66c2e4095_career.png",
+    "score": 87,
+    "department": "0b8c7d1a84a6f0b8",
+    "department_name": "ECE",
+    "submitted_at": "2025-12-09T04:02:58.951919",
+    "status": "Not Selected",
+    "review_note": "bad",
+    "rank": 2
   },
   {
     "id": "5f350a9e63d74105bab955d024b7d8d8",
@@ -29,7 +46,7 @@
     "submitted_at": "2025-12-06T18:07:38.560019",
     "status": "Selected",
     "review_note": "goood",
-    "rank": 2
+    "rank": 3
   },
   {
     "id": "2618f8711b934b3c9b911d00485d6791",
@@ -44,7 +61,7 @@
     "submitted_at": "2025-12-07T05:26:54.050853",
     "status": "Pending",
     "review_note": "",
-    "rank": 3
+    "rank": 4
   },
   {
     "id": "c1f98590da594111ab4f6ea0dcd14c42",
@@ -59,7 +76,7 @@
     "submitted_at": "2025-12-07T07:05:30.349255",
     "status": "Pending",
     "review_note": "",
-    "rank": 4
+    "rank": 5
   },
   {
     "id": "62cb2f1ee039483d816ce19f0a2d776c",
@@ -74,7 +91,7 @@
     "submitted_at": "2025-12-07T07:02:12.042337",
     "status": "Pending",
     "review_note": "",
-    "rank": 5
+    "rank": 6
   },
   {
     "id": "cd78515964f24b03816629da991551c4",
@@ -91,7 +108,7 @@
     "submitted_at": "2025-12-08T16:36:20.647952",
     "status": "Selected",
     "review_note": "good",
-    "rank": 6
+    "rank": 7
   },
   {
     "id": "c493a73f725c4eda8cd28f1a6e19c93e",
@@ -106,7 +123,7 @@
     "submitted_at": "2025-12-07T05:34:50.838369",
     "status": "Pending",
     "review_note": "",
-    "rank": 7
+    "rank": 8
   },
   {
     "id": "b056f76bf1ef4c7b839712116a888396",
@@ -121,7 +138,7 @@
     "submitted_at": "2025-12-07T06:00:24.841077",
     "status": "Pending",
     "review_note": "",
-    "rank": 8
+    "rank": 9
   },
   {
     "id": "b9e30420c40d433f89a2f8dc813c071a",
@@ -137,7 +154,24 @@
     "submitted_at": "2025-12-07T07:17:15.392813",
     "status": "Selected",
     "review_note": "good",
-    "rank": 9
+    "rank": 10
+  },
+  {
+    "id": "0d7a4137f3ee4344b906df242796be9e",
+    "student_name": "N/A",
+    "email": "anusharameshkumar2005@gmail.com",
+    "idea": "Automatically detects traffic violations from CCTV footage using computer vision.",
+    "abstract": "This project uses deep learning and computer vision to monitor traffic in real time through CCTV or street cameras. The system identifies violations such as signal jumping, wrong-lane driving, overspeeding, and helmet-less riding. Detected violations are captured as images, tagged with timestamps, and sent to the authorities. This reduces manual monitoring, increases road safety, and helps enforce traffic laws more efficiently.",
+    "idea_file": "",
+    "abstract_file": "",
+    "prototype": "eb6fc654e5ec428d9e4b2a1582247580_cctv-img.png",
+    "score": 35,
+    "department": "7938d65e578f0c1b",
+    "department_name": "MBA",
+    "submitted_at": "2025-12-09T08:09:12.397313",
+    "status": "Selected",
+    "review_note": "good project",
+    "rank": 11
   },
   {
     "id": "d7e1f80c22ab410ba61e7f89c7cd326f",
@@ -154,7 +188,7 @@
     "submitted_at": "2025-12-07T08:54:42.862783",
     "status": "Selected",
     "review_note": "good idea",
-    "rank": 10
+    "rank": 12
   },
   {
     "id": "ee362af4b00845799c69bfa86afd89cd",
@@ -171,7 +205,7 @@
     "submitted_at": "2025-12-07T09:11:52.672486",
     "status": "Selected",
     "review_note": "good project",
-    "rank": 11
+    "rank": 13
   },
   {
     "id": "1d60155548904734971899d8b8014fbe",
@@ -188,7 +222,7 @@
     "submitted_at": "2025-12-07T09:18:26.901480",
     "status": "Selected",
     "review_note": "good",
-    "rank": 12
+    "rank": 14
   },
   {
     "id": "14f7c25e97fe4bde8cb809a981a61c10",
@@ -205,7 +239,7 @@
     "submitted_at": "2025-12-07T09:22:02.681900",
     "status": "Selected",
     "review_note": "good",
-    "rank": 13
+    "rank": 15
   },
   {
     "id": "9d5f30e6a82d4a2b8da6c0eb72329553",
@@ -220,6 +254,6 @@
     "dept": "ECE",
     "dept_token": "0b8c7d1a84a6f0b8",
     "status": "Pending",
-    "rank": 14
+    "rank": 16
   }
 ]
