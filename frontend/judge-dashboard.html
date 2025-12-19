@@ -6,48 +6,38 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="main-bg2">
+<body class="dashboard-bg">
 
-    <div class="dashboard-box">
+<div class="dashboard-box">
 
-        <h2 class="dash-title">Department Dashboard</h2>
-        <p class="dash-sub">View submissions & mark selection</p>
+    <h2 class="dash-title">Department Dashboard</h2>
+    <p class="dash-sub">Submission ranking overview</p>
 
-        <div class="dept-label">
-            Logged in as: <b id="deptName"></b>
-        </div>
+    <!-- TOP 3 RANK CARDS -->
+    <div class="top-cards" id="topCards"></div>
 
-        <div class="btn-row">
-            <button class="btn-outline2" onclick="location.reload()">🔄 Refresh</button>
-            <button class="btn-danger" onclick="logout()">⛔ Logout</button>
-        </div>
+    <!-- OTHER SUBMISSIONS -->
+    <h3 class="table-title">Other Submissions</h3>
 
-        <!-- TABLE -->
-        <table class="project-table" id="projectTable">
-            <thead>
-                <tr>
-                    <th>Rank</th>
-                    <th>Score</th>
-                    <th>Dept</th>
-                    <th>Idea</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-            </tbody>
-        </table>
+    <table class="project-table">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Score</th>
+                <th>Department</th>
+                <th>Idea</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
 
-    </div>
+</div>
 
 <script>
-document.getElementById("deptName").innerText =
-    localStorage.getItem("dept") || "All Departments";
-
 let role = localStorage.getItem("role");
-
-// allow both super admin & dept admin
 if (role !== "dept_admin" && role !== "super_admin") {
-    alert("Unauthorized access!");
+    alert("Unauthorized access");
     location.href = "login.html";
 }
 
@@ -59,40 +49,66 @@ async function loadProjects() {
     });
 
     const data = await res.json();
+    const projects = data.projects || [];
 
+    const topCards = document.getElementById("topCards");
     const tbody = document.getElementById("tableBody");
+
+    topCards.innerHTML = "";
     tbody.innerHTML = "";
 
-    if (!res.ok || data.projects.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='5'>No submissions yet.</td></tr>";
+    if (projects.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='5'>No submissions yet</td></tr>";
         return;
     }
 
-    data.projects.forEach(p => {
-        let row = `
+    // Sort by rank
+    projects.sort((a, b) => a.rank - b.rank);
+
+    /* ===== TOP 3 WITH IDEA ADDED ===== */
+    projects.slice(0, 3).forEach(p => {
+        topCards.innerHTML += `
+            <div class="rank-card rank-${p.rank}">
+                <h3>🏆 Rank ${p.rank}</h3>
+
+                <p><b>Score:</b> ${p.score}</p>
+                <p><b>Dept:</b> ${p.department_name}</p>
+
+                <p><b>Idea:</b><br>
+                   <span class="small">
+                     ${p.idea.substring(0, 80)}${p.idea.length > 80 ? "..." : ""}
+                   </span>
+                </p>
+
+                <button class="btn-green"
+                    onclick="viewProject('${p.id}')">
+                    View
+                </button>
+            </div>
+        `;
+    });
+
+    /* ===== REMAINING PROJECTS (UNCHANGED) ===== */
+    projects.slice(3).forEach(p => {
+        tbody.innerHTML += `
             <tr>
-                <td><b>#${p.rank}</b></td>
+                <td>#${p.rank}</td>
                 <td>${p.score}</td>
                 <td>${p.department_name}</td>
-                <td>${p.idea.substring(0, 40)}...</td>
+                <td>${p.idea.substring(0,40)}...</td>
                 <td>
-                    <button class="btn-green" onclick="viewProject('${p.id}')">
+                    <button class="btn-green"
+                        onclick="viewProject('${p.id}')">
                         View
                     </button>
                 </td>
             </tr>
         `;
-        tbody.innerHTML += row;
     });
 }
 
 function viewProject(id) {
     location.href = "project-details.html?id=" + id;
-}
-
-function logout() {
-    localStorage.clear();
-    location.href = "login.html";
 }
 
 loadProjects();

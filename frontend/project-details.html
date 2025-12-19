@@ -3,57 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <title>Project Details</title>
+
     <link rel="stylesheet" href="styles.css">
 
     <style>
-        .main-wrapper {
-            width: 90%;
-            margin: auto;
-            margin-top: 20px;
+        body.project-details {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(120deg, #eef2ff, #f8fafc);
+            font-family: "Segoe UI", sans-serif;
         }
 
-        .two-col {
+        .project-details .main-wrapper {
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        .project-details .two-col {
             display: flex;
             gap: 20px;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: flex-start;
         }
 
-        .left-box, .right-box {
+        .project-details .left-box,
+        .project-details .right-box {
             width: 48%;
-            background: white;
+            background: #ffffff;
             padding: 20px;
             border-radius: 14px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
         }
 
-        .left-box h3, .right-box h3 {
-            margin-top: 0;
-            font-size: 20px;
+        .project-details .left-box h3,
+        .project-details .right-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
             color: #1e3a8a;
         }
 
-        .file-link {
+        .project-details p {
+            margin: 6px 0;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .project-details .file-link {
             display: block;
-            margin: 5px 0;
-            font-weight: bold;
+            margin-top: 6px;
+            font-weight: 600;
             color: #2563eb;
+            text-decoration: none;
         }
 
-        .file-link:hover {
-            text-decoration: underline;
+        /* Approval panel */
+        .project-details .right-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        #statusMsg {
-            margin-top: 10px;
+        .project-details label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .project-details select,
+        .project-details textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #c7d2fe;
+            background: #f8fafc;
+        }
+
+        /* Bottom navigation buttons */
+        .bottom-nav {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .bottom-nav a {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            color: #2563eb;
+            background: #ffffff;
+        }
+
+        .bottom-nav a:hover {
+            background: #eef2ff;
+        }
+
+        .project-details .msg {
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .project-details .err {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .project-details .two-col {
+                flex-direction: column;
+            }
+
+            .project-details .left-box,
+            .project-details .right-box {
+                width: 100%;
+            }
         }
     </style>
 </head>
 
-<body class="main-bg2">
+<body class="main-bg2 project-details">
 
 <div class="main-wrapper">
-
-    <button class="btn-outline2" onclick="history.back()">← Back</button>
 
     <h2 class="dash-title">Project Details</h2>
     <p class="dash-sub">View full submission + Approve</p>
@@ -63,12 +136,9 @@
 </div>
 
 <script>
-
-// Get project ID from URL
 const params = new URLSearchParams(location.search);
 const projectId = params.get("id");
 
-// Load details
 async function loadDetails() {
     const token = localStorage.getItem("auth_token");
 
@@ -80,7 +150,8 @@ async function loadDetails() {
     const project = data.projects.find(p => p.id === projectId);
 
     if (!project) {
-        document.getElementById("contentArea").innerHTML = "<p>Project Not Found.</p>";
+        document.getElementById("contentArea").innerHTML =
+            "<p>Project Not Found.</p>";
         return;
     }
 
@@ -101,10 +172,11 @@ async function loadDetails() {
                 <p>${project.abstract}</p>
 
                 <h3>Uploaded Files</h3>
-
-                ${project.prototype ? 
-                    `<a class="file-link" href="/uploads/prototype_files/${project.prototype}" target="_blank">🖼 View Prototype</a>`
-                    : "No prototype uploaded"}
+                ${
+                    project.prototype
+                        ? `<a class="file-link" href="/uploads/prototype_files/${project.prototype}" target="_blank">🖼 View Prototype</a>`
+                        : "No prototype uploaded"
+                }
             </div>
 
             <!-- RIGHT -->
@@ -118,21 +190,27 @@ async function loadDetails() {
                 </select>
 
                 <label>Review Note</label>
-                <textarea id="reviewNote" rows="6"></textarea>
+                <textarea id="reviewNote" rows="5"></textarea>
 
-                <button class="btn-main" onclick="shareReview()">📩 Share Review & Notify</button>
+                <button class="btn-main" onclick="shareReview()">
+                    📩 Share Review & Notify
+                </button>
 
                 <div id="statusMsg"></div>
+
+                <!-- BACK + HOME AT BOTTOM -->
+                <div class="bottom-nav">
+                    <a href="judge-dashboard.html">← Back</a>
+                    <a href="index.html">🏠 Home</a>
+                </div>
             </div>
 
         </div>
     `;
 }
 
-// Send Review + Email
 async function shareReview() {
     const token = localStorage.getItem("auth_token");
-
     const status = document.getElementById("statusSelect").value;
     const note = document.getElementById("reviewNote").value;
 
@@ -155,9 +233,8 @@ async function shareReview() {
             </div>
         `;
     } else {
-        document.getElementById("statusMsg").innerHTML = `
-            <div class="err">Error: ${data.error}</div>
-        `;
+        document.getElementById("statusMsg").innerHTML =
+            `<div class="err">Error: ${data.error}</div>`;
     }
 }
 

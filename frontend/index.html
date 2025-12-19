@@ -1,33 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>AI Hackathon Portal</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="main-bg2">
+<body class="landing-bg">
 
-    <div class="main-box2">
+    <div class="landing-container">
 
-        <h1 class="title2">AI Hackathon Portal</h1>
-        <p class="subtitle2">Department-wise Submissions • Auto Scoring • Admin Ranking</p>
+        <!-- LEFT SIDE -->
+        <div class="landing-left">
 
-        <div class="instructions-box2">
-            <h3>Student Instructions</h3>
-            <ul>
-                <li>You will receive a department upload link.</li>
-                <li>Upload your <b>Idea</b>, <b>Abstract</b>, and <b>Prototype Screenshot</b>.</li>
-                <li>Prototype must be <b>Image</b> or <b>ZIP file</b>.</li>
-                <li>You will get a score after submission.</li>
-                <li><b>Ranking & selection is visible only to your department admin.</b></li>
-            </ul>
+            <h1 class="landing-title">AI Hackathon Portal</h1>
+            <p class="landing-subtitle">
+                Smart Evaluation • Department-wise Ranking • Automated Scoring
+            </p>
+
+            <div class="btn-group">
+                <button onclick="location.href='login.html'" class="btn-main">
+                    Admin / Dept Login
+                </button>
+                <button onclick="location.href='dept-landing.html'" class="btn-outline">
+                    Student Upload
+                </button>
+            </div>
+
+            <!-- STUDENT INSTRUCTIONS (LEFT SIDE) -->
+            <div class="instructions-box left">
+                <h3>📌 Student Instructions</h3>
+                <ul>
+                    <li>Department admin will share upload link</li>
+                    <li>Upload <b>Idea</b>, <b>Abstract</b>, and <b>Prototype</b></li>
+                    <li>Prototype must be <b>Image</b> or <b>ZIP</b></li>
+                    <li>Auto score generated after submission</li>
+                    <li><b>Final ranking visible only to department admin</b></li>
+                </ul>
+            </div>
+
         </div>
 
-        <div class="btn-group2">
-            <button onclick="location.href='login.html'" class="btn-main">Admin / Dept Login</button>
-            <button onclick="location.href='dept-landing.html'" class="btn-outline2">Student Upload</button>
-        </div>
+        <!-- RIGHT SIDE IMAGE -->
+        
 
     </div>
 
